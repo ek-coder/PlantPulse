@@ -9,9 +9,20 @@
 - **Web Application**: https://plantpulse-xcs5.onrender.com/
 - **API Documentation (OpenAPI)**: https://plantpulse-xcs5.onrender.com/api/v1/docs
 - **Health Check**: https://plantpulse-xcs5.onrender.com/api/v1/healthz
-- **Demo Login Credentials**: See [Development Seed Accounts](#development-seed-accounts) below (Administrator, North Manager, North Viewer, South Manager, and Analyst accounts are pre-seeded on the live instance).
 
 > **Note**: Hosted on Render's free tier; the first request after 15 minutes of inactivity may take ~30–45 seconds to wake.
+
+### Development Seed Accounts
+
+The seed utility (`python -m app.seed_cli`) provisions the following role-scoped demo accounts on the live preview and local Docker setup:
+
+| Role | Email | Password | Plant Scope |
+|---|---|---|---|
+| Administrator | `admin@plantpulse.io` | `PlantPulse!Admin2026` | All Plants |
+| North Manager | `north.manager@plantpulse.io` | `PlantPulse!NorthMgr2026` | North Plant (`NORTH`) |
+| North Viewer | `north.viewer@plantpulse.io` | `PlantPulse!NorthView2026` | North Plant (`NORTH`, read-only) |
+| South Manager | `south.manager@plantpulse.io` | `PlantPulse!SouthMgr2026` | South Plant (`SOUTH`) |
+| Analyst | `analyst@plantpulse.io` | `PlantPulse!Analyst2026` | North & South Plants |
 
 ---
 
@@ -95,20 +106,6 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
-
----
-
-## Development Seed Accounts
-
-The seed utility (`python -m app.seed_cli`) provisions the following role-scoped development accounts (never used in production deployments):
-
-| Role | Email | Password | Plant Scope |
-|---|---|---|---|
-| Administrator | `admin@plantpulse.io` | `PlantPulse!Admin2026` | All Plants |
-| North Manager | `north.manager@plantpulse.io` | `PlantPulse!NorthMgr2026` | North Plant (`NORTH`) |
-| North Viewer | `north.viewer@plantpulse.io` | `PlantPulse!NorthView2026` | North Plant (`NORTH`, read-only) |
-| South Manager | `south.manager@plantpulse.io` | `PlantPulse!SouthMgr2026` | South Plant (`SOUTH`) |
-| Analyst | `analyst@plantpulse.io` | `PlantPulse!Analyst2026` | North & South Plants |
 
 ---
 
