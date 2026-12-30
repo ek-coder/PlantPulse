@@ -49,6 +49,10 @@ describe('PlantPulse Frontend Experience', () => {
     const toggle = screen.getByLabelText('Show password');
     fireEvent.click(toggle);
     expect(pwInput.type).toBe('text');
+    expect(screen.getByText('README.md on GitHub')).toHaveAttribute(
+      'href',
+      'https://github.com/ek-coder/PlantPulse#development-seed-accounts'
+    );
   });
 
   it('renders all Workspace, Intelligence, and Management navigation items', () => {

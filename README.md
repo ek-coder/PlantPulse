@@ -4,6 +4,17 @@
 
 ---
 
+## Live Deployment
+
+- **Web Application**: https://plantpulse-xcs5.onrender.com/
+- **API Documentation (OpenAPI)**: https://plantpulse-xcs5.onrender.com/api/v1/docs
+- **Health Check**: https://plantpulse-xcs5.onrender.com/api/v1/healthz
+- **Demo Login Credentials**: See [Development Seed Accounts](#development-seed-accounts) below (Administrator, North Manager, North Viewer, South Manager, and Analyst accounts are pre-seeded on the live instance).
+
+> **Note**: Hosted on Render's free tier; the first request after 15 minutes of inactivity may take ~30–45 seconds to wake.
+
+---
+
 ## Core Capabilities
 
 - **Centralized Multi-Plant Monitoring**: Plant-scoped isolation and cross-plant comparison across facilities (`NORTH`, `SOUTH`, and custom plants).

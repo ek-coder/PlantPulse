@@ -215,6 +215,19 @@ export function LoginPage() {
                 {!submitting && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
+
+            <div className="mt-5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 px-3.5 py-2.5 text-center text-[11px] text-slate-500 dark:text-slate-400">
+              Demo user IDs and passwords are documented in the{' '}
+              <a
+                href="https://github.com/ek-coder/PlantPulse#development-seed-accounts"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                README.md on GitHub
+              </a>
+              .
+            </div>
           </div>
         </div>
       </div>
