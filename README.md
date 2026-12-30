@@ -153,6 +153,17 @@ Covers login UX, navigation, TanStack Table sorting/pagination, search filtering
 
 ---
 
+## Free Cloud Deployment (Render + Neon PostgreSQL)
+
+PlantPulse includes a multi-stage root [Dockerfile](Dockerfile) and a [render.yaml](render.yaml) Blueprint that bundle the React SPA and FastAPI API into a single free web service connected to a free Neon PostgreSQL database (no credit card required):
+
+1. Copy your PostgreSQL connection URI from **Neon Console → `plantpulse` → Connection Details**.
+2. In **Render Dashboard → New → Blueprint**, connect `ek-coder/PlantPulse`.
+3. Paste your Neon connection string when prompted for `DATABASE_URL` (`JWT_SECRET_KEY` and `CURSOR_SIGNING_SECRET` are auto-generated).
+4. Once live, open `https://<your-service>.onrender.com` and `/api/v1/healthz`.
+
+---
+
 ## Deployment & Operations Runbook
 
 - **Health & Readiness**: Monitor `/api/v1/healthz` (verifies API process + PostgreSQL connectivity).

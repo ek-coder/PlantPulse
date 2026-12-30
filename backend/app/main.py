@@ -1,11 +1,13 @@
 from collections import defaultdict
 from contextlib import asynccontextmanager
 import logging
+from pathlib import Path
 import time
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1 import (
     alerts,
@@ -63,7 +65,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Simple in-memory sliding-window rate limiter per client IP (safe for production bursts)
+# Simple in-memory sliding-window rate limiter per client IP
 _rate_buckets = defaultdict(list)
 RATE_LIMIT_WINDOW = 60
 RATE_LIMIT_MAX_REQUESTS = 600
@@ -106,3 +108,26 @@ app.include_router(data_quality.router, prefix=API_PREFIX)
 app.include_router(alerts.router, prefix=API_PREFIX)
 app.include_router(reports.router, prefix=API_PREFIX)
 app.include_router(system.router, prefix=API_PREFIX)
+
+# Optional single-container SPA static serving (used when frontend/dist is bundled into /app/static)
+STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
+if STATIC_DIR.exists() and (STATIC_DIR / "index.html").exists():
+    assets_dir = STATIC_DIR / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="static-assets")
+
+    @app.get("/favicon.svg", include_in_schema=False)
+    def serve_favicon():
+        fav = STATIC_DIR / "favicon.svg"
+        if fav.exists():
+            return FileResponse(str(fav))
+        raise HTTPException(status_code=404, detail="Not found")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        if full_path.startswith("api/") or full_path == "api":
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = STATIC_DIR / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(STATIC_DIR / "index.html"))

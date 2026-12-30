@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: plantpulse
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CURSOR_SIGNING_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
