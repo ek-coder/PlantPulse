@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: plantpulse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-plantpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-plantpulse_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-plantpulse}
+    ports:
+      - "5432:5432"
+    volumes:
+      - plantpulse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-plantpulse} -d ${POSTGRES_DB:-plantpulse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: plantpulse-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-plantpulse}:${POSTGRES_PASSWORD:-plantpulse_dev_change_me}@db:5432/${POSTGRES_DB:-plantpulse}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-in-production-64-char-secret-key-plantpulse}
+      CURSOR_SIGNING_SECRET: ${CURSOR_SIGNING_SECRET:-dev-only-cursor-signing-secret-plantpulse}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173,http://localhost:3000}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sample-data:/sample-data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/healthz')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    container_name: plantpulse-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  plantpulse_pgdata:
